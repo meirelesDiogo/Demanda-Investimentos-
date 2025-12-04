@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema de Investimentos</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Sistema de Projeção de Investimentos</h1>
+            <p class="subtitle">Calcule seus ganhos com juros compostos de 2% ao mês</p>
+        </header>
+
+        <main>
+            <section class="form-section">
+                <h2>Dados Pessoais</h2>
+                <form id="investmentForm">
+                    <div class="form-group">
+                        <label for="nome">Nome:</label>
+                        <input type="text" id="nome" name="nome" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="telefone">Telefone:</label>
+                        <input type="tel" id="telefone" name="telefone" placeholder="(00) 0000-0000" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="email">Email:</label>
+                        <input type="email" id="email" name="email" required>
+                    </div>
+
+                    <h2>Dados de Investimento</h2>
+
+                    <div class="form-group">
+                        <label for="investimentoInicial">Investimento Inicial (R$):</label>
+                        <input type="number" id="investimentoInicial" name="investimentoInicial" step="0.01" min="0" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="prazo">Prazo do Investimento (meses):</label>
+                        <input type="number" id="prazo" name="prazo" min="1" step="1" required>
+                    </div>
+
+                    <button type="submit" class="btn-submit">Calcular Investimento</button>
+                </form>
+            </section>
+
+            <section id="resultadoSection" class="resultado-section" style="display: none;">
+                <h2>Resultado da Projeção</h2>
+                <div class="resultado-box">
+                    <div class="resultado-item">
+                        <span class="label">Nome do Cliente:</span>
+                        <span class="value" id="resultNome"></span>
+                    </div>
+
+                    <div class="resultado-item">
+                        <span class="label">Email:</span>
+                        <span class="value" id="resultEmail"></span>
+                    </div>
+
+                    <div class="resultado-item">
+                        <span class="label">Telefone:</span>
+                        <span class="value" id="resultTelefone"></span>
+                    </div>
+
+                    <div class="separator"></div>
+
+                    <div class="resultado-item">
+                        <span class="label">Investimento Inicial:</span>
+                        <span class="value highlight" id="resultInvestimento"></span>
+                    </div>
+
+                    <div class="resultado-item">
+                        <span class="label">Prazo do Investimento:</span>
+                        <span class="value" id="resultPrazo"></span>
+                    </div>
+
+                    <div class="resultado-item">
+                        <span class="label">Taxa de Juros:</span>
+                        <span class="value">2% ao mês</span>
+                    </div>
+
+                    <div class="separator"></div>
+
+                    <div class="resultado-item">
+                        <span class="label">Montante Final:</span>
+                        <span class="value highlight-primary" id="resultMontante"></span>
+                    </div>
+
+                    <div class="resultado-item">
+                        <span class="label">Ganho Obtido:</span>
+                        <span class="value highlight-success" id="resultGanho"></span>
+                    </div>
+                </div>
+
+                <button type="button" class="btn-novo" onclick="resetarFormulario()">Novo Cálculo</button>
+            </section>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
